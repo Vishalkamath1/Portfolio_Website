@@ -173,8 +173,18 @@ export default function HeroSection() {
                   {/* Subtle Background Glow behind character */}
                   <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-56 h-56 bg-cyan-500/20 blur-3xl rounded-full pointer-events-none -z-10" />
 
-                  {/* Character Video with CSS Mask to Dissolve Black Canvas Box */}
-                  <div className="relative z-10 flex items-center justify-center mix-blend-screen [mask-image:radial-gradient(circle_at_center,black_60%,transparent_100%)]">
+                  {/* Character Video with Smooth Top/Bottom/Edge Masking */}
+                  <div
+                    style={{
+                      maskImage:
+                        'linear-gradient(to bottom, transparent 0%, black 10%, black 72%, transparent 98%), radial-gradient(ellipse 75% 58% at 50% 44%, black 60%, transparent 100%)',
+                      WebkitMaskImage:
+                        'linear-gradient(to bottom, transparent 0%, black 10%, black 72%, transparent 98%), radial-gradient(ellipse 75% 58% at 50% 44%, black 60%, transparent 100%)',
+                      maskComposite: 'intersect',
+                      WebkitMaskComposite: 'source-in',
+                    }}
+                    className="relative z-10 flex items-center justify-center mix-blend-screen"
+                  >
                     <video
                       ref={videoRef}
                       src="/sarang-alive.mp4"
@@ -187,7 +197,7 @@ export default function HeroSection() {
                       playsInline
                       preload="auto"
                       aria-label="Sarang AI Agent"
-                      className="motion-reduce:hidden h-[230px] sm:h-[260px] max-h-[230px] sm:max-h-[260px] w-auto mx-auto object-contain drop-shadow-[0_15px_30px_rgba(6,182,212,0.5)] scale-105"
+                      className="motion-reduce:hidden h-[230px] sm:h-[260px] max-h-[230px] sm:max-h-[260px] w-auto mx-auto object-contain"
                     />
                     <Image
                       src="/sarang-warrior.webp"
@@ -195,16 +205,8 @@ export default function HeroSection() {
                       width={360}
                       height={360}
                       priority
-                      className="hidden motion-reduce:block max-h-[230px] sm:max-h-[260px] w-auto mx-auto object-contain drop-shadow-[0_15px_30px_rgba(6,182,212,0.5)] scale-105"
+                      className="hidden motion-reduce:block max-h-[230px] sm:max-h-[260px] w-auto mx-auto object-contain"
                     />
-                  </div>
-
-                  {/* Concentric Holographic Sci-Fi Pedestal */}
-                  <div className="relative -mt-5 w-48 h-9 pointer-events-none z-0 flex items-center justify-center">
-                    <div className="absolute inset-0 rounded-[100%] bg-cyan-400/40 blur-md" />
-                    <div className="absolute inset-x-0 inset-y-1 rounded-[100%] border-2 border-cyan-400 shadow-[0_0_22px_rgba(6,182,212,0.9),inset_0_0_10px_rgba(6,182,212,0.6)] animate-pulse" />
-                    <div className="absolute inset-x-4 inset-y-1.5 rounded-[100%] border border-amber-400/70 shadow-[0_0_12px_rgba(245,158,11,0.7)]" />
-                    <div className="absolute inset-x-10 inset-y-2 rounded-[100%] bg-cyan-300/50 blur-[2px]" />
                   </div>
                 </div>
 
