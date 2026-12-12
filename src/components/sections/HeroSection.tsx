@@ -9,6 +9,24 @@ import { useAgentChat } from '@/context/AgentChatContext';
 
 export default function HeroSection() {
   const { openHeroChat } = useAgentChat();
+  const videoRef = React.useRef<HTMLVideoElement>(null);
+
+  React.useEffect(() => {
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const syncMotion = () => {
+      const video = videoRef.current;
+      if (!video) return;
+      video.muted = true;
+      if (mq.matches) {
+        video.pause();
+      } else {
+        video.play().catch(() => {});
+      }
+    };
+    syncMotion();
+    mq.addEventListener('change', syncMotion);
+    return () => mq.removeEventListener('change', syncMotion);
+  }, []);
 
   return (
     <section 
@@ -155,15 +173,29 @@ export default function HeroSection() {
                   {/* Subtle Background Glow behind character */}
                   <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-56 h-56 bg-cyan-500/20 blur-3xl rounded-full pointer-events-none -z-10" />
 
-                  {/* Character Image with CSS Mask to Dissolve Black Canvas Box */}
+                  {/* Character Video with CSS Mask to Dissolve Black Canvas Box */}
                   <div className="relative z-10 flex items-center justify-center mix-blend-screen [mask-image:radial-gradient(circle_at_center,black_60%,transparent_100%)]">
-                    <Image 
-                      src="/sarang-warrior.webp" 
-                      alt="Sarang AI Agent" 
-                      width={360} 
-                      height={360} 
+                    <video
+                      ref={videoRef}
+                      src="/sarang-alive.mp4"
+                      poster="/sarang-warrior.webp"
+                      width={720}
+                      height={1280}
+                      autoPlay
+                      loop
+                      muted
+                      playsInline
+                      preload="auto"
+                      aria-label="Sarang AI Agent"
+                      className="motion-reduce:hidden h-[230px] sm:h-[260px] max-h-[230px] sm:max-h-[260px] w-auto mx-auto object-contain drop-shadow-[0_15px_30px_rgba(6,182,212,0.5)] scale-105"
+                    />
+                    <Image
+                      src="/sarang-warrior.webp"
+                      alt="Sarang AI Agent"
+                      width={360}
+                      height={360}
                       priority
-                      className="sarang-mascot-alive max-h-[230px] sm:max-h-[260px] w-auto mx-auto object-contain drop-shadow-[0_15px_30px_rgba(6,182,212,0.5)] scale-105" 
+                      className="hidden motion-reduce:block max-h-[230px] sm:max-h-[260px] w-auto mx-auto object-contain drop-shadow-[0_15px_30px_rgba(6,182,212,0.5)] scale-105"
                     />
                   </div>
 
